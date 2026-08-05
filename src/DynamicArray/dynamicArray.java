@@ -12,6 +12,10 @@ public class dynamicArray {
     //添加元素
     public void add(int index,int element)
     {
+        if(isFull()==false)
+        {
+            return;
+        }
         if(index>=0&&index<size)
         {
             System.arraycopy(array,index,array,index+1,size-index);
@@ -19,4 +23,10 @@ public class dynamicArray {
         array[index]=element;
         size++;
     }
+    //检查动态数组是否已经满了
+    public boolean isFull()
+    {
+        return size==capacity?true:false;
+    }
+
 }
