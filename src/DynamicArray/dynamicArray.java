@@ -1,8 +1,9 @@
 package DynamicArray;
 
+import java.util.Iterator;
 import java.util.function.Consumer;
 
-public class dynamicArray {
+public class dynamicArray implements Iterable<Integer> {
     int size=0;//逻辑大小
     int capacity=8;//容量
     int []array=new int[capacity];
@@ -36,10 +37,25 @@ public class dynamicArray {
         return array[index];
     }
     //遍历数组
-    public void forEach(Consumer<Integer>consumer)
+    public void foreach(Consumer<Integer>consumer)
     {
         for (int i = 0; i < array.length; i++) {
             consumer.accept(array[i]);
         }
     }
+    @Override
+   public Iterator<Integer>iterator(){
+        return new Iterator<Integer>() {
+            int i=0;
+            @Override
+            public boolean hasNext() {
+                return i<size;
+            }
+
+            @Override
+            public Integer next() {
+                return array[i++];
+            }
+        };
+   }
 }
