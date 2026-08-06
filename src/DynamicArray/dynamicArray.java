@@ -1,7 +1,9 @@
 package DynamicArray;
 
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 
 public class dynamicArray implements Iterable<Integer> {
     int size=0;//逻辑大小
@@ -43,6 +45,7 @@ public class dynamicArray implements Iterable<Integer> {
             consumer.accept(array[i]);
         }
     }
+    //迭代器遍历数组
     @Override
    public Iterator<Integer>iterator(){
         return new Iterator<Integer>() {
@@ -57,5 +60,21 @@ public class dynamicArray implements Iterable<Integer> {
                 return array[i++];
             }
         };
+
    }
+   //strem流遍历
+    public IntStream foreach3()
+    {
+        return IntStream.of(Arrays.copyOfRange(array,0,size));
+    }
+    //删除元素
+    public int remove(int index)
+    {
+        int removed=array[index];
+        if(index<size-1) {
+            System.arraycopy(array, index + 1, array, index, size - index - 1);
+        }
+        size--;
+        return removed;
+    }
 }
