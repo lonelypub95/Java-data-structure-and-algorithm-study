@@ -1,5 +1,7 @@
 package DynamicArray;
 
+import java.util.function.Consumer;
+
 public class dynamicArray {
     int size=0;//逻辑大小
     int capacity=8;//容量
@@ -12,7 +14,7 @@ public class dynamicArray {
     //添加元素
     public void add(int index,int element)
     {
-        if(isFull()==false)
+        if(isFull()==true)
         {
             return;
         }
@@ -34,10 +36,10 @@ public class dynamicArray {
         return array[index];
     }
     //遍历数组
-    public void forEach()
+    public void forEach(Consumer<Integer>consumer)
     {
         for (int i = 0; i < array.length; i++) {
-            System.out.println(array[i]);
+            consumer.accept(array[i]);
         }
     }
 }
