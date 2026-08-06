@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 public class dynamicArray implements Iterable<Integer> {
     int size=0;//逻辑大小
     int capacity=8;//容量
-    int []array=new int[capacity];
+    int []array;
     //朝尾部添加元素
     public void addLast(int element)
     {
@@ -17,10 +17,7 @@ public class dynamicArray implements Iterable<Integer> {
     //添加元素
     public void add(int index,int element)
     {
-        if(isFull()==true)
-        {
-            return;
-        }
+        checkAndGrow();
         if(index>=0&&index<size)
         {
             System.arraycopy(array,index,array,index+1,size-index);
@@ -28,16 +25,7 @@ public class dynamicArray implements Iterable<Integer> {
         array[index]=element;
         size++;
     }
-    //检查动态数组是否已经满了
-    public boolean isFull()
-    {
-        return size==capacity?true:false;
-    }
-    //根据数组的下标获取元素
-    public int getIndex(int index)
-    {
-        return array[index];
-    }
+
     //遍历数组
     public void foreach(Consumer<Integer>consumer)
     {
@@ -76,5 +64,19 @@ public class dynamicArray implements Iterable<Integer> {
         }
         size--;
         return removed;
+    }
+    //数组扩容
+    public void checkAndGrow()
+    {
+        if(size==0)
+        {
+            array=new int[capacity];
+        }else if(size==capacity)
+        {
+            capacity+=capacity>>>1;
+            int []newArray=new int[capacity];
+            System.arraycopy(array,0,newArray,0,size);
+            array=newArray;
+        }
     }
 }
