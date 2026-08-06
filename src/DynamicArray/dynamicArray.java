@@ -3,7 +3,7 @@ package DynamicArray;
 public class dynamicArray {
     int size=0;//逻辑大小
     int capacity=8;//容量
-    int []array={};
+    int []array=new int[capacity];
     //朝尾部添加元素
     public void addLast(int element)
     {
@@ -28,5 +28,9 @@ public class dynamicArray {
     {
         return size==capacity?true:false;
     }
-
+    //根据数组的下标获取元素
+    public int getIndex(int index)
+    {
+        return array[index];
+    }
 }
