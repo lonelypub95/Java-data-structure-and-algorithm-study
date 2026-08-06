@@ -33,4 +33,11 @@ public class dynamicArray {
     {
         return array[index];
     }
+    //遍历数组
+    public void forEach()
+    {
+        for (int i = 0; i < array.length; i++) {
+            System.out.println(array[i]);
+        }
+    }
 }
